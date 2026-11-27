@@ -70,6 +70,13 @@ final class Article {
 	}
 
 	public static function extract(DOMXPath $xpath, $url, $scope) {
+		$body = $xpath->query('//body')->item(0);
+		$classes = $body ? preg_split('/\s+/', $body->getAttribute('class')) : array();
+		// A WordPress page can use an article layout and advertise og:type=article.
+		if (in_array('page', $classes, true) && preg_grep('/^page-id-\d+$/D', $classes) &&
+			!in_array('single-post', $classes, true)) {
+			return null;
+		}
 		$root = null;
 		foreach (array(
 			'//*[@itemprop="articleBody"]|//*[contains(concat(" ",normalize-space(@class)," ")," entry-content ")]|//*[contains(concat(" ",normalize-space(@class)," ")," post-content ")]|//*[contains(concat(" ",normalize-space(@class)," ")," td-post-content ")]',
@@ -93,7 +100,7 @@ final class Article {
 			return null;
 		}
 		$explicit = $xpath->query('//article|//*[@itemprop="articleBody"]|//meta[@property="og:type" and @content="article"]')->length > 0;
-		if (!$explicit && $root->tagName === 'body' && $scope === Public_Web::origin($scope) . '/') {
+		if (!$explicit && $scope === Public_Web::origin($scope) . '/') {
 			return null;
 		}
 		$title = $xpath->query('//main//h1|//article//h1|//body//h1')->item(0) ?? $xpath->query('//title')->item(0);

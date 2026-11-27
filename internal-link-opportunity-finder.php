@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Internal Link Opportunity Finder for AlokBlog
  * Description: Find public blog articles that could link to a selected destination.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Requires at least: 6.5
  * Requires PHP: 8.2
  * Author: Alok Kumar
@@ -20,7 +20,7 @@ foreach (array('public-web', 'article', 'rank', 'crawler', 'store', 'worker') as
 	require_once __DIR__ . '/includes/class-' . $file . '.php';
 }
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const ROOT_FILE = __FILE__;
 const CRON_HOOK = 'alok_ilf_tick';
 const FIRST_TICK = 'alok_ilf_first_tick';

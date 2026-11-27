@@ -81,7 +81,7 @@ final class Store {
 		if ((int) $recent >= 8 || (int) $daily >= 120) {
 			return new \WP_Error('finder_limit', 'The scan limit has been reached. Please try again later.', array('status' => 429));
 		}
-		$key = hash('sha256', Public_Web::identity($url));
+		$key = hash('sha256', 'article-v2|' . Public_Web::identity($url));
 		$scope = $this->db->get_row($this->db->prepare("SELECT * FROM $this->scopes WHERE scope_key = %s AND expires > %d ORDER BY id DESC LIMIT 1", $key, $now));
 		$reused = (bool) $scope;
 		if (!$scope) {

@@ -44,6 +44,8 @@ $article = static function ($slug, $first, $existing = '') use ($blog) {
 	$markup = '<html><body><nav><a href="/course/">Ignore menu</a></nav><main><article><h1>Learning agentic AI</h1><h2>Training options</h2>' . $first . '<p>Build several projects to become familiar with modern development workflows.</p>' . $existing . '</article></main></body></html>';
 	return Article::extract(Article::html($markup), $blog . $slug . '/', $blog);
 };
+$page_markup = '<html><head><meta property="og:type" content="article"></head><body class="page page-id-13"><main><article><p>Link building services for your business managed by an expert.</p><p>Work with a specialist to build a strategy and measure results.</p></article></main></body></html>';
+check(Article::extract(Article::html($page_markup), $domain . '/expertise/', $domain . '/') === null, 'WordPress marketing pages are excluded from blog results');
 $criteria = Rank::criteria($anchor, 'LangGraph and multi-agent workflows', $target, $target);
 $ready = $article('ready', $copy, '<a href="/courses/?utm_source=ref">Browse courses</a>');
 $linked = $article('linked', $copy, '<a href="/course/?utm_source=ref#details">Program details</a>');
