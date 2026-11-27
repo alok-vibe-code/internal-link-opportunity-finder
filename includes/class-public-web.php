@@ -154,7 +154,7 @@ final class Public_Web {
 			CURLOPT_TIMEOUT => 5,
 			CURLOPT_RETURNTRANSFER => false,
 			CURLOPT_ENCODING => '',
-			CURLOPT_USERAGENT => self::AGENT . '/0.1.1 (+https://alokblog.com/tools/internal-link-opportunity-finder/)',
+			CURLOPT_USERAGENT => self::AGENT . '/0.1.2 (+https://alokblog.com/tools/internal-link-opportunity-finder/)',
 			CURLOPT_SSL_VERIFYPEER => true,
 			CURLOPT_SSL_VERIFYHOST => 2,
 			CURLOPT_HEADERFUNCTION => static function ($handle, $line) use (&$result) {

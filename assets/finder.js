@@ -119,6 +119,8 @@
 			} else {
 				url.pathname = url.pathname.replace(/\/$/, '') + '/' + run.id;
 			}
+			// Use a new cache key for reports visited before the LiteSpeed exclusion.
+			url.searchParams.set('ilf_live', '1');
 			for (;;) {
 				try {
 					const data = await request(url, { headers });
