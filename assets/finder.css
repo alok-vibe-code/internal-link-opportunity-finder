@@ -1,0 +1,91 @@
+.alok-ilf {
+	--ilf-ink: #111827;
+	--ilf-muted: #46536a;
+	--ilf-line: #d9dfe8;
+	--ilf-accent: #ac1647;
+	color: var(--ilf-ink);
+	margin-inline: auto;
+	max-width: 72rem;
+}
+
+.alok-ilf [hidden] { display: none !important; }
+
+.alok-ilf .ilf-form,
+.alok-ilf .ilf-card {
+	background: #fff;
+	border: 1px solid var(--ilf-line);
+	border-radius: 1rem;
+	padding: clamp(1rem, 3.5vw, 2rem);
+}
+
+.alok-ilf .ilf-form {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.alok-ilf .ilf-form label {
+	display: grid;
+	gap: .4rem;
+	min-width: 0;
+	font-weight: 650;
+}
+
+.alok-ilf .ilf-form input {
+	background: #fff;
+	border: 1px solid #8b97ab;
+	border-radius: .5rem;
+	box-sizing: border-box;
+	color: var(--ilf-ink);
+	font: inherit;
+	font-weight: 400;
+	min-height: 2.75rem;
+	padding: .5rem .75rem;
+	width: 100%;
+}
+
+.alok-ilf .ilf-form label:last-of-type { grid-column: 1 / -1; }
+.alok-ilf .ilf-form button,
+.alok-ilf .ilf-card .ilf-action {
+	background: var(--ilf-accent);
+	border: 1px solid transparent;
+	border-radius: .55rem;
+	color: #fff;
+	cursor: pointer;
+	display: inline-block;
+	font: inherit;
+	font-weight: 700;
+	justify-self: start;
+	line-height: 1.4;
+	padding: .7rem 1rem;
+	text-decoration: none;
+}
+.alok-ilf .ilf-form button:hover,
+.alok-ilf .ilf-card .ilf-action:hover { background: #811039; color: #fff; }
+.alok-ilf :is(input, button, a, summary):focus-visible { outline: 3px solid #1c4f8f; outline-offset: 3px; }
+.alok-ilf button:disabled { cursor: wait; opacity: .72; }
+.alok-ilf .ilf-feedback { min-height: 1.5em; }
+.alok-ilf .ilf-card { margin-block: 1rem; }
+.alok-ilf .ilf-card h3 { font-size: clamp(1.2rem, 2vw, 1.45rem); margin: 0 0 .45rem; overflow-wrap: anywhere; }
+.alok-ilf .ilf-card h3 a { color: var(--ilf-ink); }
+.alok-ilf .ilf-card .ilf-card-status { color: #18584e; font-weight: 650; }
+.alok-ilf .ilf-card .ilf-section { color: var(--ilf-muted); font-weight: 650; margin-bottom: .4rem; }
+.alok-ilf .ilf-card blockquote {
+	background: #f4f6fa;
+	border: 0;
+	border-inline-start: .2rem solid #8a99af;
+	box-shadow: none;
+	color: var(--ilf-ink);
+	font: inherit;
+	margin: .5rem 0 .75rem;
+	overflow-wrap: anywhere;
+	padding: .75rem 1rem;
+}
+.alok-ilf .ilf-card blockquote p { margin: 0; }
+.alok-ilf .ilf-notes, .alok-ilf [data-coverage] { color: var(--ilf-muted); }
+.alok-ilf [data-linked] summary { cursor: pointer; font-weight: 700; padding-block: .6rem; }
+.alok-ilf [data-linked] a { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+	.alok-ilf .ilf-form { grid-template-columns: minmax(0, 1fr); }
+}
